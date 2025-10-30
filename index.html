@@ -51,9 +51,20 @@
     .flow{margin-top:16px;display:flex;flex-wrap:wrap;gap:12px;} /* 四步驟列 */
     .step{background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:999px;padding:10px 14px;font-weight:800;font-size:15px;color:#2e4a34;box-shadow:0 4px 12px rgba(0,0,0,.12);} /* 單一步驟膠囊 */
 
-    /* ===== 左下 CTA 白板（兩顆主轉換按鈕） ===== */
-    .ctaPanel{position:absolute;left:6vw;bottom:9vh;z-index:5;background:rgba(255,255,255,.9);border-radius:18px;padding:18px 20px;max-width:min(520px,86vw);box-shadow:0 12px 26px rgba(0,0,0,.16);} /* 白板容器 */
-    .ctaTitle{font-weight:900;color:#2c5a3a;font-size:clamp(22px,3.6vw,36px);margin-bottom:8px;} /* 白板標題（呼應主標） */
+    /* ===== 左下 CTA 白板（主要轉換按鈕） 調整為置中偏下 ===== */
+    .ctaPanel{
+      position:absolute;
+      left:50%; /* 水平置中 */
+      bottom:8vh; /* 調整底部距離，略微上移 */
+      z-index:5;
+      background:rgba(255,255,255,.9);
+      border-radius:18px;
+      padding:18px 20px;
+      max-width:min(520px,86vw);
+      box-shadow:0 12px 26px rgba(0,0,0,.16);
+      transform: translateX(-50%); /* 抵銷 50% 寬度，完成水平置中 */
+    } 
+    .ctaTitle{font-weight:900;color:#2c5a3a;font-size:clamp(22px,3.6vw,36px);margin-bottom:8px;} /* 白板標題（呼應流程） */
     .ctaBtns{display:flex;gap:12px;flex-wrap:wrap;} /* 兩顆 CTA 容器 */
 
     /* ===== 右下標語長條（品牌標語） ===== */
@@ -78,8 +89,16 @@
       .chip{font-size:12px;padding:7px 10px;} /* 膠囊縮小 */
       .step{font-size:13px;padding:8px 12px;} /* 步驟縮小 */
       
-      .ctaPanel{left:5vw;right:5vw;bottom:6vh;padding:14px 16px;border-radius:14px;} /* CTA 白板縮小 */
+      /* CTA 白板在手機上也要水平置中 */
+      .ctaPanel{
+        left: 50%; /* 水平置中 */
+        transform: translateX(-50%); /* 抵銷 50% 寬度 */
+        bottom: 4vh; /* 調整底部距離，避免太貼邊 */
+        right: auto; /* 清除舊的右側對齊 */
+        padding:14px 16px;
+        border-radius:14px;
+      }
       .ctaTitle{font-size:24px;} /* 白板標題縮小 */
       /* --- RWD 內容優化 End --- */
     } /* RWD 手機段落結束 */
-  </style> </head> <body> <nav class="nav"> <div class="brandMini"> <b>稻寶地．幸福農</b> <span>自然農法・減碳友善・幸福農米</span> </div> <div class="navCtas"> <a class="btn btnGhost"  href="https://forms.gle/pUS1wjZe4LVVMVeq8" target="_blank" rel="noopener">立即購買</a> <a class="btn btnPrimary" href="https://forms.gle/pUS1wjZe4LVVMVeq8" target="_blank" rel="noopener">我要養護</a>    </div> </nav> <main class="stage" aria-label="首頁主視覺"> <div class="bg"> </div> <div class="qr"> <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=https%3A%2F%2Fforms.gle%2FpUS1wjZe4LVVMVeq8" alt="養護行動與購買表單 QR"> </div> <div class="brandCard"> <div class="t">稻寶地．幸福農</div> <div class="s">自然農法・減碳友善 幸福農米</div> </div> <section class="headline"> <h1>一碗飯的承諾：養護一畝田，陪伴土地與人</h1> <div class="kws">自然農法｜不藥不化肥｜綠肥輪作｜人工割草｜種碳永續米</div> <p class="desc">加入「養護」行動，支持花蓮在地小農；購買每一包米，都在守護土壤、氣候與社區。以自然工法建立韌性田地，讓每一碗飯都成為長期的陪伴。</p> <div class="chips"> <span class="chip">自然農法</span> <span class="chip">不藥不化肥</span> <span class="chip">綠肥輪作</span> <span class="chip">人工割草</span> <span class="chip">種碳永續米</span> </div> <div class="flow"> <span class="step">登記養護</span> <span class="step">匯款建檔</span> <span class="step">田間回報</span> <span class="step">出貨／捐贈</span> </div> </section> <aside class="ctaPanel"> <div class="ctaTitle">我要養護｜立即購買</div> <div class="ctaBtns"> <a class="btn btnPrimary" href="https://forms.gle/pUS1wjZe4LVVMVeq8" target="_blank" rel="noopener">我要養護</a> <a class="btn btnGhost"    href="https://forms.gle/pUS1wjZe4LVVMVeq8" target="_blank" rel="noopener">立即購買</a> </div> </aside> <div class="slogan">每個人心中都有一畝田｜稻寶地・幸福農</div> </main> </body> </html> 
+  </style> </head> <body> <nav class="nav"> <div class="brandMini"> <b>稻寶地．幸福農</b> <span>自然農法・減碳友善・幸福農米</span> </div> <div class="navCtas"> <a class="btn btnGhost"  href="https://forms.gle/pUS1wjZe4LVVMVeq8" target="_blank" rel="noopener">立即購買</a> <a class="btn btnPrimary" href="https://forms.gle/pUS1wjZe4LVVMVeq8" target="_blank" rel="noopener">我要養護</a>    </div> </nav> <main class="stage" aria-label="首頁主視覺"> <div class="bg"> </div> <div class="qr"> <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=8&data=https%3A%2F%2Fforms.gle%2FpUS1wjZe4LVVMVeq8" alt="養護行動與購買表單 QR"> </div> <div class="brandCard"> <div class="t">稻寶地．幸福農</div> <div class="s">自然農法・減碳友善 幸福農米</div> </div> <section class="headline"> <h1>一碗飯的承諾：養護一畝田，陪伴土地與人</h1> <div class="kws">自然農法｜不藥不化肥｜綠肥輪作｜人工割草｜種碳永續米</div> <p class="desc">加入「養護」行動，支持花蓮在地小農；購買每一包米，都在守護土壤、氣候與社區。以自然工法建立韌性田地，讓每一碗飯都成為長期的陪伴。</p> <div class="chips"> <span class="chip">自然農法</span> <span class="chip">不藥不化肥</span> <span class="chip">綠肥輪作</span> <span class="chip">人工割草</span> <span class="chip">種碳永續米</span> </div> <div class="flow"> <span class="step">登記養護</span> <span class="step">匯款建檔</span> <span class="step">田間回報</span> <span class="step">出貨／捐贈</span> </div> </section> <aside class="ctaPanel"> <div class="ctaTitle">我要養護｜立即購買</div> <div class="ctaBtns"> <a class="btn btnPrimary" href="https://forms.gle/pUS1wjZe4LVVMVeq8" target="_blank" rel="noopener">我要養護</a> <a class="btn btnGhost"    href="https://forms.gle/pUS1wjZe4LVVMVeq8" target="_blank" rel="noopener">立即購買</a> </div> </aside> <div class="slogan">每個人心中都有一畝田｜稻寶地・幸福農</div> </main> </body> </html>
